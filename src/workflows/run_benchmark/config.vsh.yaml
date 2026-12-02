@@ -76,6 +76,7 @@ dependencies:
   - name: methods/dca
   - name: methods/knn_smoothing
   - name: methods/magic
+  - name: methods/sceb_mcv
   - name: methods/scprint
   - name: metrics/mse
   - name: metrics/poisson

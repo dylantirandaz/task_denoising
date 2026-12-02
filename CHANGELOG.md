@@ -2,6 +2,8 @@
 
 ## NEW FUNCTIONALITY
 
+* Add new method: scEB-MCV
+
 * Add new method: CellMapper (PR #31)
 
 ## MINOR CHANGES

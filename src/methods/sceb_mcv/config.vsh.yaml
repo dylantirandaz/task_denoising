@@ -1,0 +1,53 @@
+__merge__: ../../api/comp_method.yaml
+
+name: sceb_mcv
+label: scEB-MCV
+summary: Self-calibrated per-gene and per-cell Empirical Bayes multi-scale diffusion for UMI count denoising.
+description: |
+  scEB-MCV builds an adaptive-bandwidth cell-cell Markov diffusion operator P on PCA of
+  library-normalized sqrt counts, constructs Rao-Blackwellized library-size-weighted
+  multi-scale linear rate estimators B^(t) = (P^t X) / (P^t L) alongside the global gene
+  baseline, and uses disjoint inner molecular cross-validation on training counts only to
+  learn per-gene hierarchical Empirical Bayes multi-scale simplex weights and depth-invariant
+  per-gene inverse overdispersion alpha_g. It outputs the exact Poisson-Gamma posterior mean
+  at full sequencing depth L_c, running on CPU in memory-bounded gene chunks.
+references:
+  doi:
+    - 10.1101/786269
+links:
+  documentation: https://github.com/dylantirandaz/sceb-mcv#readme
+  repository: https://github.com/dylantirandaz/sceb-mcv
+info:
+  preferred_normalization: counts
+
+arguments:
+  - name: --p_inner
+    type: double
+    default: 0.8
+    description: Inner molecular cross-validation binomial thinning fraction.
+  - name: --knn
+    type: integer
+    default: 5
+    description: Adaptive Gaussian bandwidth neighbor index.
+  - name: --seed
+    type: integer
+    default: 0
+    description: Random seed for inner MCV thinning and SVD.
+
+resources:
+  - type: python_script
+    path: script.py
+
+engines:
+  - type: docker
+    image: openproblems/base_python:1
+    setup:
+      - type: python
+        pip:
+          - scikit-learn>=1.2
+
+runners:
+  - type: executable
+  - type: nextflow
+    directives:
+      label: [midtime, midmem, midcpu]

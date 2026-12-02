@@ -22,6 +22,7 @@ workflow run_wf {
     dca,
     knn_smoothing,
     magic,
+    sceb_mcv,
     scprint
   ]
 
